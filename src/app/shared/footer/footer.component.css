@@ -1,0 +1,112 @@
+:host {
+  display: block;
+}
+
+/* Bandeau bas : rangée d’icônes comme l’ancien .footer-payments */
+.tb-payments-block {
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.tb-payments-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0 0 12px;
+  letter-spacing: 0.02em;
+}
+
+.tb-payment-methods {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0;
+}
+
+.tb-payment-methods li {
+  display: inline-block;
+  margin: 0 6px 8px;
+  vertical-align: middle;
+}
+
+.tb-pay {
+  display: block;
+  font-size: 36px;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.15s ease;
+}
+
+.tb-pay:hover,
+.tb-pay:focus {
+  text-decoration: none;
+  outline: none;
+}
+
+.tb-pay .fa {
+  vertical-align: middle;
+}
+
+.tb-pay svg {
+  width: 52px;
+  height: 32px;
+  display: block;
+  vertical-align: middle;
+  border-radius: 4px;
+  transition:
+    filter 0.2s ease,
+    transform 0.15s ease;
+}
+
+.tb-pay-visa {
+  color: #5c6ecf;
+}
+
+.tb-pay-visa:hover,
+.tb-pay-visa:focus {
+  color: #f7b600;
+  transform: scale(1.06);
+}
+
+.tb-pay-mastercard {
+  color: #e53935;
+}
+
+.tb-pay-mastercard:hover,
+.tb-pay-mastercard:focus {
+  color: #ff9800;
+  transform: scale(1.06);
+}
+
+.tb-pay-edinar {
+  font-size: 0;
+}
+
+.tb-pay-edinar:hover svg,
+.tb-pay-edinar:focus svg {
+  filter: brightness(1.15) saturate(1.2);
+  transform: scale(1.06);
+}
+
+.tb-pay-konnect {
+  font-size: 0;
+}
+
+.tb-pay-konnect:hover svg,
+.tb-pay-konnect:focus svg {
+  filter: brightness(1.12) saturate(1.15);
+  transform: scale(1.06);
+}
+
+.tb-pay-paypal {
+  color: #42a5f5;
+}
+
+.tb-pay-paypal:hover,
+.tb-pay-paypal:focus {
+  color: #009cde;
+  transform: scale(1.06);
+}

@@ -1,0 +1,73 @@
+<app-electro-shell>
+  <div class="tb-auth-page">
+  <div id="breadcrumb" class="section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <ul class="breadcrumb-tree">
+            <li><a routerLink="/">Home</a></li>
+            <li class="active">Connexion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section auth-in-app">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-md-offset-3 col-sm-12">
+          <div class="auth-card">
+            <h2>Connexion</h2>
+            <p class="auth-lead">Accédez à votre espace pour suivre vos enchères et vos commandes.</p>
+
+            <p class="auth-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+            <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+              <div class="auth-form-group">
+                <label for="login-email">E-mail</label>
+                <input
+                  id="login-email"
+                  class="auth-input"
+                  type="email"
+                  name="email"
+                  [(ngModel)]="email"
+                  required
+                  autocomplete="email"
+                  placeholder="vous@exemple.com"
+                />
+              </div>
+              <div class="auth-form-group">
+                <label for="login-password">Mot de passe</label>
+                <input
+                  id="login-password"
+                  class="auth-input"
+                  type="password"
+                  name="password"
+                  [(ngModel)]="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="••••••••"
+                />
+              </div>
+              <div class="auth-options">
+                <div class="input-checkbox">
+                  <input type="checkbox" id="remember" name="remember" [(ngModel)]="remember" />
+                  <label for="remember"><span></span>Se souvenir de moi</label>
+                </div>
+                <a class="auth-link-muted" routerLink="/forgot-password">Mot de passe oublié ?</a>
+              </div>
+              <button type="submit" class="auth-btn-primary" [disabled]="loginForm.invalid">Se connecter</button>
+            </form>
+
+            <div class="auth-form-footer">
+              Pas encore de compte ?
+              <a routerLink="/register">S’inscrire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</app-electro-shell>

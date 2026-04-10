@@ -1,0 +1,39 @@
+<app-electro-shell>
+  <div class="tb-auth-page">
+  <div id="breadcrumb" class="section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <ul class="breadcrumb-tree">
+            <li><a routerLink="/">Home</a></li>
+            <li class="active">Accès refusé</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section auth-in-app">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-md-offset-3 col-sm-12">
+          <div class="auth-card auth-card--status">
+            <div class="auth-status-icon" aria-hidden="true">
+              <i class="fa fa-lock"></i>
+            </div>
+            <p class="auth-status-code">403</p>
+            <h2>Accès refusé</h2>
+            <p class="auth-lead auth-lead--tight">
+              Vous n’avez pas les droits nécessaires pour afficher cette page. Connectez-vous avec un compte autorisé ou contactez le support si le problème persiste.
+            </p>
+            <div class="auth-actions-stack">
+              <a routerLink="/login" class="auth-btn-primary auth-btn-inline">Se connecter</a>
+              <a routerLink="/" class="auth-btn-outline auth-btn-inline">Retour à l’accueil</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</app-electro-shell>

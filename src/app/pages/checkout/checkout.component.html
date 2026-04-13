@@ -1,201 +1,225 @@
 <app-header></app-header>
-		<!-- BREADCRUMB -->
-		<div id="breadcrumb" class="section">
-			<!-- container -->
-			<div class="container">
-				<!-- row -->
-				<div class="row">
-					<div class="col-md-12">
-						<h3 class="breadcrumb-header">Checkout</h3>
-						<ul class="breadcrumb-tree">
-							<li><a href="#">Home</a></li>
-							<li class="active">Checkout</li>
-						</ul>
-					</div>
-				</div>
-				<!-- /row -->
-			</div>
-			<!-- /container -->
-		</div>
-		<!-- /BREADCRUMB -->
 
-		<!-- SECTION -->
-		<div class="section">
-			<!-- container -->
-			<div class="container">
-				<!-- row -->
-				<div class="row">
+<main id="tb-main" tabindex="-1" class="tb-checkout-main">
+  <div id="breadcrumb" class="section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h1 class="breadcrumb-header tb-page-title">Paiement</h1>
+          <nav aria-label="Fil d'Ariane">
+            <ul class="breadcrumb-tree">
+              <li><a routerLink="/">Accueil</a></li>
+              <li class="active" aria-current="page">Paiement</li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
 
-					<div class="col-md-7">
-						<!-- Billing Details -->
-						<div class="billing-details">
-							<div class="section-title">
-								<h3 class="title">Billing address</h3>
-							</div>
-							<div class="form-group">
-								<input class="input" type="text" name="first-name" placeholder="First Name">
-							</div>
-							<div class="form-group">
-								<input class="input" type="text" name="last-name" placeholder="Last Name">
-							</div>
-							<div class="form-group">
-								<input class="input" type="email" name="email" placeholder="Email">
-							</div>
-							<div class="form-group">
-								<input class="input" type="text" name="address" placeholder="Address">
-							</div>
-							<div class="form-group">
-								<input class="input" type="text" name="city" placeholder="City">
-							</div>
-							<div class="form-group">
-								<input class="input" type="text" name="country" placeholder="Country">
-							</div>
-							<div class="form-group">
-								<input class="input" type="text" name="zip-code" placeholder="ZIP Code">
-							</div>
-							<div class="form-group">
-								<input class="input" type="tel" name="tel" placeholder="Telephone">
-							</div>
-							<div class="form-group">
-								<div class="input-checkbox">
-									<input type="checkbox" id="create-account">
-									<label for="create-account">
-										<span></span>
-										Create Account?
-									</label>
-									<div class="caption">
-										<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.</p>
-										<input class="input" type="password" name="password" placeholder="Enter Your Password">
-									</div>
-								</div>
-							</div>
-						</div>
-						<!-- /Billing Details -->
+  <div class="section tb-checkout-page">
+    <div class="container">
+      <div
+        class="tb-checkout-alert"
+        *ngIf="submitAttempted && formErrorMessage"
+        role="alert"
+        aria-live="assertive"
+        id="checkout-form-alert"
+      >
+        {{ formErrorMessage }}
+      </div>
 
-						<!-- Shiping Details -->
-						<div class="shiping-details">
-							<div class="section-title">
-								<h3 class="title">Shiping address</h3>
-							</div>
-							<div class="input-checkbox">
-								<input type="checkbox" id="shiping-address">
-								<label for="shiping-address">
-									<span></span>
-									Ship to a diffrent address?
-								</label>
-								<div class="caption">
-									<div class="form-group">
-										<input class="input" type="text" name="first-name" placeholder="First Name">
-									</div>
-									<div class="form-group">
-										<input class="input" type="text" name="last-name" placeholder="Last Name">
-									</div>
-									<div class="form-group">
-										<input class="input" type="email" name="email" placeholder="Email">
-									</div>
-									<div class="form-group">
-										<input class="input" type="text" name="address" placeholder="Address">
-									</div>
-									<div class="form-group">
-										<input class="input" type="text" name="city" placeholder="City">
-									</div>
-									<div class="form-group">
-										<input class="input" type="text" name="country" placeholder="Country">
-									</div>
-									<div class="form-group">
-										<input class="input" type="text" name="zip-code" placeholder="ZIP Code">
-									</div>
-									<div class="form-group">
-										<input class="input" type="tel" name="tel" placeholder="Telephone">
-									</div>
-								</div>
-							</div>
-						</div>
-						<!-- /Shiping Details -->
+      <div class="row">
+        <div class="col-md-7">
+          <div class="tb-card">
+            <div class="section-title"><h2 class="title">Adresse de facturation</h2></div>
+            <p class="tb-checkout-hint" id="checkout-billing-desc">
+              Les champs marqués d’un astérisque (*) sont obligatoires pour finaliser la commande.
+            </p>
+            <div class="tb-grid-2">
+              <div class="form-group">
+                <label class="tb-label" for="checkout-fullname">Nom complet <span class="tb-req" aria-hidden="true">*</span></label>
+                <input
+                  id="checkout-fullname"
+                  class="input"
+                  type="text"
+                  [(ngModel)]="fullName"
+                  name="fullName"
+                  autocomplete="name"
+                  [attr.aria-invalid]="submitAttempted && !fullName.trim() ? true : null"
+                  [attr.aria-describedby]="submitAttempted && !fullName.trim() ? 'err-fullname checkout-billing-desc' : 'checkout-billing-desc'"
+                  placeholder="Prénom et nom"
+                />
+                <span class="tb-field-error" *ngIf="submitAttempted && !fullName.trim()" id="err-fullname">Indiquez votre nom complet.</span>
+              </div>
+              <div class="form-group">
+                <label class="tb-label" for="checkout-email">E-mail <span class="tb-req" aria-hidden="true">*</span></label>
+                <input
+                  id="checkout-email"
+                  class="input"
+                  type="email"
+                  [(ngModel)]="email"
+                  name="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  [attr.aria-invalid]="submitAttempted && emailInvalid ? true : null"
+                  [attr.aria-describedby]="submitAttempted && emailInvalid ? 'err-email checkout-billing-desc' : 'checkout-billing-desc'"
+                  placeholder="vous@exemple.com"
+                />
+                <span class="tb-field-error" *ngIf="submitAttempted && emailInvalid" id="err-email">{{ emailErrorText }}</span>
+              </div>
+            </div>
+            <div class="tb-grid-2">
+              <div class="form-group">
+                <label class="tb-label" for="checkout-phone">Téléphone</label>
+                <input
+                  id="checkout-phone"
+                  class="input"
+                  type="tel"
+                  [(ngModel)]="phone"
+                  name="phone"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  placeholder="+216 …"
+                />
+              </div>
+              <div class="form-group">
+                <label class="tb-label" for="checkout-country">Pays</label>
+                <input
+                  id="checkout-country"
+                  class="input"
+                  type="text"
+                  [(ngModel)]="country"
+                  name="country"
+                  autocomplete="country-name"
+                  placeholder="Ex. Tunisie"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="tb-label" for="checkout-address">Adresse <span class="tb-req" aria-hidden="true">*</span></label>
+              <input
+                id="checkout-address"
+                class="input"
+                type="text"
+                [(ngModel)]="address"
+                name="address"
+                autocomplete="street-address"
+                [attr.aria-invalid]="submitAttempted && !address.trim() ? true : null"
+                [attr.aria-describedby]="submitAttempted && !address.trim() ? 'err-address checkout-billing-desc' : 'checkout-billing-desc'"
+                placeholder="Rue, numéro, immeuble…"
+              />
+              <span class="tb-field-error" *ngIf="submitAttempted && !address.trim()" id="err-address">Indiquez une adresse de livraison ou de facturation.</span>
+            </div>
+            <div class="tb-grid-2">
+              <div class="form-group">
+                <label class="tb-label" for="checkout-city">Ville</label>
+                <input
+                  id="checkout-city"
+                  class="input"
+                  type="text"
+                  [(ngModel)]="city"
+                  name="city"
+                  autocomplete="address-level2"
+                  placeholder="Ville"
+                />
+              </div>
+              <div class="form-group">
+                <label class="tb-label" for="checkout-postal">Code postal</label>
+                <input
+                  id="checkout-postal"
+                  class="input"
+                  type="text"
+                  [(ngModel)]="postalCode"
+                  name="postalCode"
+                  autocomplete="postal-code"
+                  placeholder="Code postal"
+                />
+              </div>
+            </div>
+            <div class="input-checkbox">
+              <input type="checkbox" id="create-account" [(ngModel)]="createAccount" name="createAccount" />
+              <label for="create-account"><span></span>Créer un compte avec cette commande</label>
+            </div>
+            <div class="form-group">
+              <label class="tb-label" for="checkout-notes">Notes de commande <span class="tb-optional">(facultatif)</span></label>
+              <textarea
+                id="checkout-notes"
+                class="input"
+                [(ngModel)]="notes"
+                name="notes"
+                placeholder="Consignes de livraison, horaires préférés…"
+                rows="3"
+              ></textarea>
+            </div>
+          </div>
+        </div>
 
-						<!-- Order notes -->
-						<div class="order-notes">
-							<textarea class="input" placeholder="Order Notes"></textarea>
-						</div>
-						<!-- /Order notes -->
-					</div>
+        <div class="col-md-5">
+          <div class="tb-card order-details">
+            <div class="section-title text-center"><h2 class="title">Votre commande</h2></div>
+            <div class="order-summary" role="region" aria-labelledby="checkout-order-heading">
+              <h3 id="checkout-order-heading" class="tb-visually-hidden">Détail des montants</h3>
+              <div class="order-col">
+                <div>Produit</div>
+                <div>Total</div>
+              </div>
+              <div class="order-products">
+                <div class="order-col" *ngFor="let item of orderItems">
+                  <div>{{ item.label }}</div>
+                  <div>{{ item.amount | currency:'TND':'symbol':'1.0-0' }}</div>
+                </div>
+              </div>
+              <div class="order-col">
+                <div>Livraison</div>
+                <div>
+                  <strong>{{ shippingCost === 0 ? 'Gratuite' : (shippingCost | currency:'TND':'symbol':'1.0-0') }}</strong>
+                </div>
+              </div>
+              <div class="order-col">
+                <div><strong>Total</strong></div>
+                <div><strong class="order-total">{{ total | currency:'TND':'symbol':'1.0-0' }}</strong></div>
+              </div>
+            </div>
 
-					<!-- Order Details -->
-					<div class="col-md-5 order-details">
-						<div class="section-title text-center">
-							<h3 class="title">Your Order</h3>
-						</div>
-						<div class="order-summary">
-							<div class="order-col">
-								<div><strong>PRODUCT</strong></div>
-								<div><strong>TOTAL</strong></div>
-							</div>
-							<div class="order-products">
-								<div class="order-col">
-									<div>1x Product Name Goes Here</div>
-									<div>$980.00</div>
-								</div>
-								<div class="order-col">
-									<div>2x Product Name Goes Here</div>
-									<div>$980.00</div>
-								</div>
-							</div>
-							<div class="order-col">
-								<div>Shiping</div>
-								<div><strong>FREE</strong></div>
-							</div>
-							<div class="order-col">
-								<div><strong>TOTAL</strong></div>
-								<div><strong class="order-total">$2940.00</strong></div>
-							</div>
-						</div>
-						<div class="payment-method">
-							<div class="input-radio">
-								<input type="radio" name="payment" id="payment-1">
-								<label for="payment-1">
-									<span></span>
-									Direct Bank Transfer
-								</label>
-								<div class="caption">
-									<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-								</div>
-							</div>
-							<div class="input-radio">
-								<input type="radio" name="payment" id="payment-2">
-								<label for="payment-2">
-									<span></span>
-									Cheque Payment
-								</label>
-								<div class="caption">
-									<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-								</div>
-							</div>
-							<div class="input-radio">
-								<input type="radio" name="payment" id="payment-3">
-								<label for="payment-3">
-									<span></span>
-									Paypal System
-								</label>
-								<div class="caption">
-									<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-								</div>
-							</div>
-						</div>
-						<div class="input-checkbox">
-							<input type="checkbox" id="terms">
-							<label for="terms">
-								<span></span>
-								I've read and accept the <a href="#">terms & conditions</a>
-							</label>
-						</div>
-						<a href="#" class="primary-btn order-submit">Place order</a>
-					</div>
-					<!-- /Order Details -->
-				</div>
-				<!-- /row -->
-			</div>
-			<!-- /container -->
-		</div>
-		<!-- /SECTION -->
+            <fieldset class="payment-method">
+              <legend class="tb-legend">Mode de paiement</legend>
+              <div class="input-radio">
+                <input type="radio" name="payment" id="payment-bank" value="bank" [(ngModel)]="paymentMethod" />
+                <label for="payment-bank"><span></span>Virement bancaire</label>
+              </div>
+              <div class="input-radio">
+                <input type="radio" name="payment" id="payment-cheque" value="cheque" [(ngModel)]="paymentMethod" />
+                <label for="payment-cheque"><span></span>Paiement par chèque</label>
+              </div>
+              <div class="input-radio">
+                <input type="radio" name="payment" id="payment-cod" value="cod" [(ngModel)]="paymentMethod" />
+                <label for="payment-cod"><span></span>Paiement à la livraison</label>
+              </div>
+            </fieldset>
+
+            <div class="input-checkbox">
+              <input type="checkbox" id="terms" [(ngModel)]="acceptTerms" name="acceptTerms" />
+              <label for="terms"><span></span>J’accepte les conditions générales de vente</label>
+            </div>
+            <p class="tb-checkout-hint" *ngIf="!acceptTerms" id="checkout-terms-hint">
+              Vous devez accepter les conditions générales pour valider la commande.
+            </p>
+
+            <button
+              type="button"
+              class="primary-btn order-submit"
+              [disabled]="!acceptTerms"
+              [attr.aria-describedby]="!acceptTerms ? 'checkout-terms-hint' : null"
+              (click)="placeOrder()"
+            >
+              Valider la commande
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
 
 <app-footer></app-footer>

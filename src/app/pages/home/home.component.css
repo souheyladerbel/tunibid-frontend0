@@ -1,3 +1,8 @@
 :host {
   display: block;
 }
+
+/* Same pattern as store: image is the clickable area; theme expects .product-img > img */
+.tb-product-img-link {
+  cursor: pointer;
+}

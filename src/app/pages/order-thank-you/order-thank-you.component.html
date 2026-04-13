@@ -1,0 +1,47 @@
+<app-header></app-header>
+
+<main id="tb-main" tabindex="-1" class="section tb-thanks-page" role="main">
+  <div class="container">
+    <div class="tb-thanks-card" role="status" aria-live="polite">
+      <header class="tb-thanks-head">
+        <div class="tb-thanks-icon" aria-hidden="true">
+          <i class="fa fa-check"></i>
+        </div>
+        <h1 class="tb-thanks-title">TuniBid</h1>
+        <p class="tb-thanks-subtitle">Votre commande est confirmée</p>
+      </header>
+
+      <div class="tb-thanks-body">
+        <p class="tb-hello">Bonjour {{ customerName }},</p>
+        <p class="tb-text">
+          Nous vous remercions pour votre confiance. Votre commande a bien été reçue et est en cours de traitement.
+        </p>
+
+        <section class="tb-summary" aria-labelledby="thanks-summary-heading">
+          <h2 id="thanks-summary-heading" class="tb-summary-title">Résumé de commande</h2>
+          <dl class="tb-summary-list">
+            <div class="tb-row">
+              <dt>Commande</dt>
+              <dd><strong>#{{ orderRef }}</strong></dd>
+            </div>
+            <div class="tb-row">
+              <dt>Total</dt>
+              <dd><strong class="tb-total">{{ total | currency:'TND':'symbol':'1.0-0' }}</strong></dd>
+            </div>
+          </dl>
+        </section>
+
+        <button type="button" class="tb-track-btn" (click)="goToStore()">
+          Continuer mes achats
+        </button>
+
+        <p class="tb-contact">
+          Une question ? Écrivez-nous à
+          <a href="mailto:contact@tunibid.com">contact@tunibid.com</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>

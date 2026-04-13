@@ -1,0 +1,196 @@
+:host {
+  display: block;
+}
+
+#tb-main:focus {
+  outline: none;
+}
+
+/* Fond page clair, légère teinte vert succès (lisibilité, fatigue visuelle réduite) */
+.tb-thanks-page {
+  background: #eef7f0;
+  min-height: 56vh;
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Carte claire, ombre légère, structure IHM : zone focalisée, pas de fond sombre */
+.tb-thanks-card {
+  max-width: 36rem;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(22, 101, 52, 0.08);
+  border: 1px solid #d1e7dd;
+  overflow: hidden;
+  color: #1f2937;
+}
+
+/* Bandeau vert = feedback positif immédiat (couleur sémantique succès) */
+.tb-thanks-head {
+  text-align: center;
+  background: linear-gradient(160deg, #198754 0%, #157347 100%);
+  color: #ffffff;
+  padding: 1.75rem 1.25rem 1.5rem;
+}
+
+.tb-thanks-icon {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.25);
+  font-size: 1.35rem;
+}
+
+.tb-thanks-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tb-thanks-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.tb-thanks-body {
+  padding: 1.5rem 1.35rem 1.75rem;
+}
+
+/* Hiérarchie typographique : corps ~16px, titres distincts */
+.tb-hello {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.tb-text {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #4b5563;
+}
+
+.tb-summary {
+  background: #f8faf9;
+  border: 1px solid #d1e7dd;
+  border-left: 4px solid #198754;
+  border-radius: 8px;
+  padding: 1rem 1rem 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.tb-summary-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #166534;
+}
+
+.tb-summary-list {
+  margin: 0;
+}
+
+.tb-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.9375rem;
+}
+
+.tb-row:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.tb-row dt {
+  margin: 0;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.tb-row dd {
+  margin: 0;
+  text-align: right;
+}
+
+.tb-total {
+  color: #157347;
+  font-size: 1.05rem;
+}
+
+/* CTA : contraste élevé, état focus visible (accessibilité clavier) */
+.tb-track-btn {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #198754;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tb-track-btn:hover {
+  background: #157347;
+}
+
+.tb-track-btn:focus {
+  outline: 2px solid #198754;
+  outline-offset: 2px;
+}
+
+.tb-track-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.tb-track-btn:focus-visible {
+  outline: 2px solid #198754;
+  outline-offset: 2px;
+}
+
+.tb-contact {
+  text-align: center;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+.tb-contact a {
+  color: #157347;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.tb-contact a:hover {
+  color: #0f5132;
+}
+
+@media (min-width: 768px) {
+  .tb-thanks-card {
+    max-width: 40rem;
+  }
+
+  .tb-thanks-body {
+    padding: 1.75rem 2rem 2rem;
+  }
+}

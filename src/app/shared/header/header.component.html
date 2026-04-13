@@ -1,23 +1,24 @@
+<a class="tb-skip-link" href="#tb-content-start">Aller au contenu principal</a>
 <header>
   <div id="top-header">
     <div class="container">
       <ul class="header-links pull-left">
         <li>
-          <a href="#"><i class="fa fa-phone"></i>+216 74 550 378</a>
+          <a href="tel:+21674550378"><i class="fa fa-phone" aria-hidden="true"></i><span>+216 74 550 378</span></a>
         </li>
         <li>
-          <a href="#"><i class="fa fa-envelope-o"></i> contact@tunibid.com</a>
+          <a href="mailto:contact@tunibid.com"><i class="fa fa-envelope-o" aria-hidden="true"></i><span>contact@tunibid.com</span></a>
         </li>
         <li>
-          <a href="#"><i class="fa fa-map-marker"></i> route tunis km 10 </a>
+          <span class="tb-header-meta"><i class="fa fa-map-marker" aria-hidden="true"></i> Route Tunis km 10</span>
         </li>
       </ul>
       <ul class="header-links pull-right">
         <li>
-          <a href="#"><i class="fa fa-money"></i> TND</a>
+          <span class="tb-header-meta" title="Devise affichée sur le site"><i class="fa fa-money" aria-hidden="true"></i> TND</span>
         </li>
         <li>
-          <a routerLink="/login"><i class="fa fa-user-o"></i> Mon compte</a>
+          <a routerLink="/login"><i class="fa fa-user-o" aria-hidden="true"></i> Mon compte</a>
         </li>
       </ul>
     </div>
@@ -35,15 +36,18 @@
         </div>
 
         <div class="col-md-6">
-          <div class="header-search">
-            <form>
-              <select class="input-select">
-                <option value="0">All Categories</option>
-                <option value="1">Category 01</option>
-                <option value="1">Category 02</option>
+          <div class="header-search" role="search" aria-label="Recherche sur le site">
+            <form (submit)="$event.preventDefault()">
+              <label class="tb-visually-hidden" for="header-search-category">Catégorie</label>
+              <select id="header-search-category" class="input-select" aria-label="Filtrer par catégorie">
+                <option value="0">Toutes les catégories</option>
+                <option value="1">Catégorie 1</option>
+                <option value="2">Catégorie 2</option>
               </select>
-              <input class="input" placeholder="Search here" />
-              <button type="button" class="search-btn">Search</button>
+              <label class="tb-visually-hidden" for="header-search-q">Recherche</label>
+              <input id="header-search-q" class="input" type="search" name="q" autocomplete="off" placeholder="Rechercher un produit…" aria-describedby="header-search-hint" />
+              <span id="header-search-hint" class="tb-visually-hidden">Saisissez un mot-clé puis lancez la recherche.</span>
+              <button type="submit" class="search-btn">Rechercher</button>
             </form>
           </div>
         </div>
@@ -51,57 +55,64 @@
         <div class="col-md-3 clearfix">
           <div class="header-ctn">
             <div>
-              <a href="#">
-                <i class="fa fa-heart-o"></i>
-                <span>Your Wishlist</span>
-                <div class="qty">2</div>
+              <a href="#" aria-label="Liste de souhaits, 2 articles">
+                <i class="fa fa-heart-o" aria-hidden="true"></i>
+                <span>Souhaits</span>
+                <div class="qty" aria-hidden="true">2</div>
               </a>
             </div>
 
             <div class="dropdown">
-              <a class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
-                <i class="fa fa-shopping-cart"></i>
-                <span>Your Cart</span>
-                <div class="qty">3</div>
+              <a
+                class="dropdown-toggle"
+                href="#"
+                data-toggle="dropdown"
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-label="Panier, 3 articles. Ouvrir le menu du panier"
+              >
+                <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                <span>Panier</span>
+                <div class="qty" aria-hidden="true">3</div>
               </a>
-              <div class="cart-dropdown">
+              <div class="cart-dropdown" role="region" aria-label="Résumé du panier">
                 <div class="cart-list">
                   <div class="product-widget">
                     <div class="product-img">
-                      <img src="assets/img/product01.png" alt="" />
+                      <img src="assets/img/product01.png" alt="Aperçu du produit dans le panier" />
                     </div>
                     <div class="product-body">
-                      <h3 class="product-name"><a href="#">product name goes here</a></h3>
+                      <h3 class="product-name"><a routerLink="/product/1">product name goes here</a></h3>
                       <h4 class="product-price"><span class="qty">1x</span>$980.00</h4>
                     </div>
-                    <button type="button" class="delete"><i class="fa fa-close"></i></button>
+                    <button type="button" class="delete" aria-label="Retirer ce produit du panier"><i class="fa fa-close" aria-hidden="true"></i></button>
                   </div>
 
                   <div class="product-widget">
                     <div class="product-img">
-                      <img src="assets/img/product02.png" alt="" />
+                      <img src="assets/img/product02.png" alt="Aperçu du produit dans le panier" />
                     </div>
                     <div class="product-body">
-                      <h3 class="product-name"><a href="#">product name goes here</a></h3>
+                      <h3 class="product-name"><a routerLink="/product/2">product name goes here</a></h3>
                       <h4 class="product-price"><span class="qty">3x</span>$980.00</h4>
                     </div>
-                    <button type="button" class="delete"><i class="fa fa-close"></i></button>
+                    <button type="button" class="delete" aria-label="Retirer ce produit du panier"><i class="fa fa-close" aria-hidden="true"></i></button>
                   </div>
                 </div>
                 <div class="cart-summary">
-                  <small>3 Item(s) selected</small>
-                  <h5>SUBTOTAL: $2940.00</h5>
+                  <small>3 articles sélectionnés</small>
+                  <h5>Sous-total : 2 940 TND</h5>
                 </div>
                 <div class="cart-btns">
-                  <a routerLink="/store">View Cart</a>
-                  <a routerLink="/checkout">Checkout <i class="fa fa-arrow-circle-right"></i></a>
+                  <a routerLink="/store">Voir le panier</a>
+                  <a routerLink="/checkout">Commander <i class="fa fa-arrow-circle-right" aria-hidden="true"></i></a>
                 </div>
               </div>
             </div>
 
             <div class="menu-toggle">
-              <a href="#">
-                <i class="fa fa-bars"></i>
+              <a href="#" aria-label="Ouvrir ou fermer le menu de navigation">
+                <i class="fa fa-bars" aria-hidden="true"></i>
                 <span>Menu</span>
               </a>
             </div>
@@ -112,22 +123,19 @@
   </div>
 </header>
 
-<nav id="navigation">
+<nav id="navigation" aria-label="Navigation principale">
   <div class="container">
     <div id="responsive-nav">
       <ul class="main-nav nav navbar-nav">
         <li routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <a routerLink="/">Home</a>
+          <a routerLink="/">Accueil</a>
         </li>
-        <li><a href="#">Hot Deals</a></li>
+        <li><a href="#">Offres</a></li>
         <li routerLinkActive="active">
           <a routerLink="/store">Enchères</a>
         </li>
         <li routerLinkActive="active">
-          <a routerLink="/product">Produit</a>
-        </li>
-        <li routerLinkActive="active">
-          <a routerLink="/checkout">Checkout</a>
+          <a routerLink="/checkout">Paiement</a>
         </li>
         <li routerLinkActive="active">
           <a routerLink="/login">Connexion</a>
@@ -139,3 +147,4 @@
     </div>
   </div>
 </nav>
+<div id="tb-content-start" class="tb-content-start" tabindex="-1"></div>

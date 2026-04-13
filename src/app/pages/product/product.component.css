@@ -1,3 +1,344 @@
 :host {
   display: block;
+  --tb-brand-primary: #d10024;
+}
+
+.tb-auction-detail {
+  background: #f7f8fa;
+}
+
+.tb-product-media,
+.tb-product-description,
+.tb-bid-card {
+  background: #fff;
+  border: 1px solid #eceff3;
+  border-radius: 8px;
+}
+
+.tb-product-media {
+  padding: 14px;
+}
+
+.tb-gallery-layout {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.tb-gallery-thumbs {
+  display: grid;
+  gap: 10px;
+}
+
+.tb-thumb {
+  border: 1px solid #d7dbe3;
+  border-radius: 14px;
+  padding: 0;
+  background: #fff;
+  height: 88px;
+  overflow: hidden;
+}
+
+.tb-thumb.active {
+  border-color: #005cff;
+}
+
+.tb-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tb-gallery-main {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f2f4f8;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tb-gallery-main img {
+  width: 100%;
+  height: 460px;
+  object-fit: contain;
+}
+
+.tb-product-description {
+  margin-top: 16px;
+  padding: 18px;
+}
+
+.tb-product-description h2 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+.tb-bid-card {
+  padding: 18px;
+}
+
+.tb-bid-time span {
+  display: block;
+  color: #6f7682;
+  font-size: 13px;
+}
+
+.tb-bid-time strong {
+  font-size: 24px;
+  color: #1e1f22;
+}
+
+.tb-bid-main {
+  margin-top: 16px;
+  padding: 14px;
+  background: #f9fbff;
+  border-radius: 6px;
+  border-left: 3px solid var(--tb-brand-primary);
+}
+
+.tb-bid-main .tb-label {
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #8d99ae;
+  font-size: 12px;
+}
+
+.tb-bid-main h3 {
+  margin: 10px 0 8px;
+  font-size: 44px;
+  line-height: 1;
+}
+
+.tb-bid-main p {
+  margin: 0;
+  color: var(--tb-brand-primary);
+  font-weight: 600;
+}
+
+.tb-bid-main p.reached {
+  color: #178b49;
+}
+
+.tb-expert,
+.tb-estimation {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.tb-expert strong,
+.tb-estimation strong {
+  display: block;
+  color: #0f1114;
+  font-size: 26px;
+}
+
+.tb-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f6ff;
+  color: var(--tb-brand-primary);
+}
+
+.tb-quick-amounts {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.tb-quick-amounts button {
+  flex: 1;
+  border: 1px solid #d7dbe3;
+  background: #fff;
+  border-radius: 20px;
+  height: 38px;
+  padding: 0 8px;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.tb-quick-amounts button.active {
+  border-color: var(--tb-brand-primary);
+  color: var(--tb-brand-primary);
+}
+
+.tb-bid-input {
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid #d7dbe3;
+  background: #f6f7f9;
+  border-radius: 3px;
+  height: 56px;
+  padding: 0 14px;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.tb-bid-max {
+  font-size: 28px;
+  font-weight: 600;
+  background: #fff;
+}
+
+.tb-bid-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.tb-btn-outline,
+.tb-btn-primary {
+  flex: 1;
+  height: 54px;
+  border-radius: 0;
+  border: 1px solid var(--tb-brand-primary);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.tb-btn-outline {
+  background: #fff;
+  color: var(--tb-brand-primary);
+}
+
+.tb-btn-primary {
+  background: var(--tb-brand-primary);
+  color: #fff;
+}
+
+.tb-btn-outline:disabled,
+.tb-btn-primary:disabled {
+  opacity: 0.5;
+}
+
+.tb-link-help {
+  display: inline-block;
+  color: #5e6673;
+  text-decoration: underline;
+}
+
+.tb-meta {
+  margin-top: 16px;
+  display: flex;
+  gap: 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.tb-offers-list {
+  margin-top: 10px;
+  border-top: 1px solid #eceff3;
+}
+
+.tb-offer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #eceff3;
+  padding: 10px 0;
+}
+
+.tb-offer-row strong {
+  display: block;
+}
+
+.tb-offer-row small,
+.tb-offer-row span {
+  color: #6f7682;
+}
+
+.tb-link-toggle {
+  margin-top: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--tb-brand-primary);
+  font-weight: 700;
+  padding: 0;
+}
+
+.tb-dates {
+  margin-top: 14px;
+  border-top: 1px solid #eceff3;
+  padding-top: 10px;
+  display: grid;
+  gap: 6px;
+  color: #49505c;
+}
+
+.tb-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.tb-confirm-card {
+  width: min(100%, 460px);
+  background: #fff;
+  text-align: center;
+  padding: 22px;
+}
+
+.tb-confirm-card h3 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.tb-confirm-amount {
+  margin: 12px 0;
+  font-size: 56px;
+  font-weight: 700;
+}
+
+.tb-confirm-text {
+  color: #59606b;
+}
+
+.tb-confirm-card .tb-btn-primary {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.tb-btn-link {
+  margin-top: 10px;
+  border: 0;
+  background: transparent;
+  color: #005cff;
+  font-weight: 700;
+}
+
+@media (max-width: 991px) {
+  .tb-bid-card {
+    margin-top: 18px;
+  }
+
+  .tb-gallery-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tb-gallery-thumbs {
+    grid-auto-flow: column;
+    grid-auto-columns: 88px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .tb-gallery-main,
+  .tb-gallery-main img {
+    min-height: 320px;
+    height: 320px;
+  }
 }

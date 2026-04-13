@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy } from '@angular/core';
+import { AUCTION_PRODUCTS } from '../../data/auction-products';
 
 @Component({
   selector: 'app-store',
@@ -6,6 +7,8 @@ import { AfterViewInit, Component, ElementRef, OnDestroy } from '@angular/core';
   styleUrls: ['./store.component.css'],
 })
 export class StoreComponent implements AfterViewInit, OnDestroy {
+  readonly products = AUCTION_PRODUCTS;
+
   constructor(private readonly host: ElementRef<HTMLElement>) {}
 
   ngAfterViewInit(): void {

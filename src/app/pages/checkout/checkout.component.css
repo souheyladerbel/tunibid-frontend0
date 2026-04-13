@@ -1,3 +1,141 @@
 :host {
   display: block;
 }
+
+.tb-checkout-main {
+  display: block;
+}
+
+.tb-checkout-main:focus {
+  outline: none;
+}
+
+.tb-page-title {
+  margin-top: 0;
+}
+
+.tb-checkout-page {
+  background: #f7f8fa;
+}
+
+.tb-checkout-hint {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #5c6478;
+  margin: 0 0 16px;
+}
+
+.tb-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #2b2d42;
+  margin-bottom: 6px;
+}
+
+.tb-req {
+  color: #d10024;
+  font-weight: 700;
+}
+
+.tb-optional {
+  font-weight: 400;
+  color: #8d99ae;
+}
+
+.tb-field-error {
+  display: block;
+  font-size: 0.8125rem;
+  color: #b91c1c;
+  margin-top: 6px;
+}
+
+.tb-checkout-alert {
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: rgba(209, 0, 36, 0.08);
+  border: 1px solid rgba(209, 0, 36, 0.25);
+  color: #991b1b;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.tb-legend {
+  display: block;
+  width: 100%;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #2b2d42;
+  margin: 0 0 10px;
+  padding: 0;
+  border: none;
+}
+
+fieldset.payment-method {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tb-card {
+  background: #fff;
+  border: 1px solid #eceff3;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.tb-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.input {
+  border: 1px solid #d9deea;
+  border-radius: 4px;
+  min-height: 44px;
+}
+
+textarea.input {
+  min-height: 90px;
+  resize: vertical;
+  padding-top: 10px;
+}
+
+.order-details .order-summary {
+  border: 1px solid #eceff3;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.order-details .order-col {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.order-details .order-products .order-col {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f3f9;
+}
+
+.order-total {
+  color: #d10024;
+}
+
+.payment-method {
+  margin-top: 14px;
+}
+
+.order-submit {
+  width: 100%;
+  margin-top: 14px;
+}
+
+@media (max-width: 991px) {
+  .tb-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

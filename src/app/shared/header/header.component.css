@@ -2,6 +2,14 @@
   display: block;
 }
 
+.tb-header-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  font-size: inherit;
+}
+
 .header-logo {
   line-height: 0;
   display: flex;

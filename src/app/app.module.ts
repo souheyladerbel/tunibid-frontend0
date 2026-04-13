@@ -16,6 +16,7 @@ import { FooterComponent } from './shared/footer/footer.component';
 import { ForgotPasswordComponent } from './pages/auth/forgot-password/forgot-password.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { AccessDeniedComponent } from './pages/access-denied/access-denied.component';
+import { OrderThankYouComponent } from './pages/order-thank-you/order-thank-you.component';
 
 @NgModule({
   declarations: [
@@ -31,7 +32,8 @@ import { AccessDeniedComponent } from './pages/access-denied/access-denied.compo
     FooterComponent,
     ForgotPasswordComponent,
     NotFoundComponent,
-    AccessDeniedComponent
+    AccessDeniedComponent,
+    OrderThankYouComponent
   ],
   imports: [
     BrowserModule,

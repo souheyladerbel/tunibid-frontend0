@@ -30,7 +30,9 @@
         slidesToShow: 4,
         slidesToScroll: 1,
         autoplay: true,
-        infinite: true,
+        // Infinite mode clones DOM nodes; Angular routerLink does not run on clones, so clicks break.
+        infinite: false,
+        draggable: false,
         speed: 300,
         dots: false,
         arrows: true,
@@ -61,7 +63,8 @@
       }
       var $nav = $this.attr('data-nav');
       $this.slick({
-        infinite: true,
+        infinite: false,
+        draggable: false,
         autoplay: true,
         speed: 300,
         dots: false,
